@@ -2,61 +2,50 @@
 
 ## Overview
 
-This repository contains R scripts for quality control and exploratory statistical analyses of circulating protein abundance in the CAT trial. The analyses investigate whether eptinezumab treatment is associated with circulating protein abundance and whether protein abundance and longitudinal changes are associated with pain severity or pain burden in participants with painful diabetic peripheral neuropathy (pDPN).
+This repository contains the R scripts used for quality control, data processing, and statistical analyses of Olink proteomics data from the CAT trial.
 
-The repository contains analysis code, **not the individual-level clinical or proteomics data**.
+The analyses investigate the effects of eptinezumab on circulating protein abundance and explore associations between protein abundance, longitudinal protein changes, and neuropathic pain severity in participants with painful diabetic peripheral neuropathy (pDPN).
 
-## Study design and data
+## Study Design and Data
 
-- Randomized treatment comparison: eptinezumab versus placebo.
-- Proteomics: Olink Explore Inflammation panel, with measurements at baseline (Week 0 / Visit 2) and Week 24 (Visit 4).
-- Analysis cohort: 84 participants with paired proteomics measurements (45 eptinezumab; 39 placebo), drawn from 90 randomized participants.
-- Proteins: 274 assays retained following quality-control and detection filtering, including a baseline detection criterion of at least 75% above the assay-specific limit of detection.
-- Pain outcome: Numeric Rating Scale (NRS) measurements at scheduled time points.
+The CAT trial is a randomized clinical trial comparing eptinezumab with placebo.
 
-Olink normalized protein expression (NPX) is reported on a log2 scale.
+- **Study population:** 84 participants with paired proteomics measurements at baseline and Week 24 (45 eptinezumab; 39 placebo).
+- **Proteomics:** Olink Explore Inflammation panel, with 274 proteins retained following quality control and detection filtering.
+- **Pain assessment:** Numeric Rating Scale (NRS) measurements collected at scheduled time points during follow-up.
+- **Protein measurements:** Normalized Protein Expression (NPX) on a log2 scale.
 
-## Analysis scripts
-
-Run the scripts in the following order after configuring the paths and obtaining authorized access to the underlying data.
+## Analysis Scripts
 
 | Script | Description |
-| --- | --- |
-| `01_Data_processing.R` | Olink sample/assay QC, detection filtering, exploratory PCA QC, and generation of the paired analysis dataset. |
-| `02_Clinical_descriptive_analysis.R` | Descriptive summaries of clinical characteristics and related tables. |
-| `03_1_ANCOVA.R` | Protein-wise treatment comparisons using baseline-adjusted ANCOVA; study-centre and baseline UACR sensitivity analyses. |
-| `04A_NRS_diagnostics.R` | Descriptive analysis and visualizations of baseline NRS, Week 24 NRS and within-participant changes. |
-| `04B_Protein_pain_associations.R` | Level 1: cross-sectional baseline protein–pain associations and associations between protein changes and Week 24 pain. |
-| `05_pain_trajectories.R` | Level 2: association between time-weighted mean NRS during Weeks 1–24 and baseline-adjusted Week 24 protein abundance. This analysis measures pain burden. |
+|---|---|
+| `01_Data_processing.R` | Quality control, filtering, and preprocessing of Olink proteomics data. |
+| `02_Clinical_descriptive_analysis.R` | Descriptive analysis of clinical characteristics and generation of summary tables. |
+| `03_1_ANCOVA.R` | Treatment-associated changes in protein abundance using baseline-adjusted ANCOVA models. |
+| `04A_NRS_diagnostics.R` | Distribution and descriptive analysis of NRS pain scores. |
+| `04B_Protein_pain_associations.R` | Baseline and longitudinal associations between individual proteins and pain severity (Level 1). |
+| `05_pain_trajectories.R` | Associations between longitudinal pain burden (NRS-AUC) and protein abundance (Level 2). |
 
+## Statistical Analyses
 
-## Statistical approach
+**Analysis 1 – Treatment Effects**
 
-### Analysis 1: Treatment-associated protein abundance
+Baseline-adjusted ANCOVA models were used to investigate differences in circulating protein abundance between eptinezumab and placebo at Week 24.
 
-For each retained protein, the primary model estimates the eptinezumab–placebo difference in Week 24 NPX adjusted for Week 0 NPX. Sensitivity models additionally consider study centre and baseline UACR. Benjamini–Hochberg false discovery rate (BH-FDR) adjustment is applied across proteins within each model; the specified threshold for Analysis 1 is FDR < 0.05.
+**Analysis 2 – Protein–Pain Associations**
 
-### Analysis 2, Level 1: Individual protein–pain associations
+- **Level 1:** Individual protein associations with baseline pain intensity and Week 24 pain severity.
+- **Level 2:** Associations between overall pain burden during follow-up, quantified using time-weighted NRS-AUC, and baseline-adjusted protein abundance at Week 24.
 
-Baseline NRS is modeled as a function of baseline NPX, with and without clinical covariates. Week 24 NRS is modeled as a function of NPX change, adjusting for baseline NRS, baseline NPX, treatment and clinical covariates. Baseline analgesic use is assessed in matched-sample sensitivity analyses. The exploratory significance threshold is BH-FDR < 0.10.
+Multiple-testing correction was performed using the Benjamini–Hochberg false discovery rate (BH-FDR) procedure.
 
-### Analysis 2, Level 2: Longitudinal pain burden
+## Software
 
-Time-weighted mean pain intensity is calculated by trapezoidal integration of scheduled weekly-mean NRS observations at Weeks 1, 4, 8, 12, 13, 16, 20 and 24, divided by the 23-week interval from Week 1 to Week 24. The analysis requires observed measurements at both boundary weeks; missing intermediate observations are bridged linearly. This metric summarizes pain burden rather than the direction of the individual pain trajectory.
+All analyses were performed in R using packages including `OlinkAnalyze`, `dplyr`, `tidyr`, `readxl`, `ggplot2`, `writexl`, and `openxlsx`.
 
-For each protein, Week 24 NPX is modeled against the time-weighted mean NRS with adjustment for baseline NPX, baseline NRS, treatment and clinical covariates. Analgesic-use sensitivity analyses are conducted on the same medication-complete subset. The exploratory threshold is BH-FDR < 0.10.
+## Data Availability
 
-## Software requirements
+Individual-level clinical and proteomics data are not publicly available due to data protection and ethical restrictions.
 
-Analyses are written in **R**. Packages used across the included scripts include:
+This repository provides the analysis scripts for methodological transparency.
 
-- `OlinkAnalyze`
-- `dplyr`, `tidyr`, `stringr`, `tibble`
-- `readxl`, `writexl`, `openxlsx`
-- `ggplot2`
-
-Package versions and the tested R version should be recorded here or in a generated `sessionInfo.txt` file before publication. Reproducibility has **not** been verified using the public repository alone because the source data are restricted.
-
-## Outputs
-
-The scripts generate Excel result tables, QC summaries, descriptive clinical summaries, regression estimates, multiple-testing adjustments and diagnostic figures in local analysis directories.
