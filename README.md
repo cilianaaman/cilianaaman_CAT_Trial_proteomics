@@ -57,28 +57,6 @@ Analyses are written in **R**. Packages used across the included scripts include
 
 Package versions and the tested R version should be recorded here or in a generated `sessionInfo.txt` file before publication. Reproducibility has **not** been verified using the public repository alone because the source data are restricted.
 
-## Running the analyses
-
-1. Obtain authorized access to the clinical dataset, the raw Olink NPX dataset and the assay-specific fixed-LOD reference file.
-2. Update the placeholder paths (`file/path`) in the R scripts to point to these inputs and the desired output directory.
-3. Run `01_Data_processing.R` to generate `Analysis_1/CAT_Analysis1_75pctLOD_paired.xlsx`.
-4. Run the remaining scripts in their numbered order. The subsequent scripts use the paired analysis workbook and, where applicable, the clinical master dataset.
-5. Check the generated QC summaries, warnings, diagnostic plots and session information before interpreting results.
-
-**Important:** The scripts are provided as the study's analysis workflow and have not been packaged as a fully executable public pipeline. They require restricted input files and local path configuration.
-
 ## Outputs
 
 The scripts generate Excel result tables, QC summaries, descriptive clinical summaries, regression estimates, multiple-testing adjustments and diagnostic figures in local analysis directories. Outputs containing patient-level information should not be committed to a public repository.
-
-## Data availability and privacy
-
-Individual-level data are not included because they originate from a clinical trial and may be subject to ethics, institutional and data-protection restrictions. Availability of underlying datasets is governed by the CAT trial data-access arrangements. Do not upload raw clinical datasets, patient identifiers, or patient-level intermediate Excel workbooks to GitHub.
-
-## Citation
-
-If this repository accompanies a publication, add the full article citation and DOI here after publication, along with the repository's archived release DOI if available.
-
-## License and contact
-
-Add a software license only after confirming institutional rights to release the code. Add the appropriate contact or corresponding-author information if desired.
