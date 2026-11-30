@@ -12,14 +12,14 @@ library(tidyr)
 
 # 1. PATHS ----------------------------------------------------
 
-project_dir <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript"
+project_dir <- "file/path"
 
 protein_file <- file.path(
   project_dir, "Analysis_1",
   "CAT_Analysis1_75pctLOD_paired.xlsx"
 )
 
-clinical_file <- "L:/Auditdata/CAT-Trial/TMF - Investigator Site File/18. Databehandling/05 Analysis data/cat_master_wide_ITT_v5_2026-10-19.xlsx"
+clinical_file <- "file/path"
 
 output_dir <- file.path(
   project_dir, "Analysis_2",
