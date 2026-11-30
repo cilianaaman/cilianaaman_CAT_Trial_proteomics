@@ -10,9 +10,9 @@ library(tidyr)
 library(stringr)
 library(writexl)  
 
-analysis_file <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript/Analysis_1/CAT_Analysis1_75pctLOD_paired.xlsx"
-clinical_file <- "L:/Auditdata/CAT-Trial/TMF - Investigator Site File/18. Databehandling/05 Analysis data/cat_master_wide_ITT_v5_2026-10-19.xlsx"
-output_dir <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript/Clinical_tables"
+analysis_file <- "file/path"
+clinical_file <- "file/path"
+output_dir <- "file/path/Clinical_tables"
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
 participants <- read_excel(analysis_file, sheet = "Clinical_84") %>%
