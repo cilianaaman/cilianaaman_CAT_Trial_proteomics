@@ -27,7 +27,7 @@ Run the scripts in the following order after configuring the paths and obtaining
 | `03_1_ANCOVA.R` | Protein-wise treatment comparisons using baseline-adjusted ANCOVA; study-centre and baseline UACR sensitivity analyses. |
 | `04A_NRS_diagnostics.R` | Descriptive analysis and visualizations of baseline NRS, Week 24 NRS and within-participant changes. |
 | `04B_Protein_pain_associations.R` | Level 1: cross-sectional baseline protein–pain associations and associations between protein changes and Week 24 pain. |
-| `05_pain_trajectories.R` | Level 2: association between time-weighted mean NRS during Weeks 1–24 and baseline-adjusted Week 24 protein abundance. Despite the current filename, this analysis measures pain burden, not pain trajectory classes. |
+| `05_pain_trajectories.R` | Level 2: association between time-weighted mean NRS during Weeks 1–24 and baseline-adjusted Week 24 protein abundance. This analysis measures pain burden. |
 
 
 ## Statistical approach
