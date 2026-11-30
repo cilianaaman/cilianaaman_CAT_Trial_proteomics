@@ -13,12 +13,12 @@ library(readxl)
 library(ggplot2)
 library(writexl)  
 
-olink_path <- "L:/Auditdata/CAT-Trial/TMF - Investigator Site File/18. Databehandling/01 Raw data/Olink data/BF145-1360_NPX_2026-08-26_new.csv"
-clinical_path <- "L:/Auditdata/CAT-Trial/TMF - Investigator Site File/18. Databehandling/05 Analysis data/cat_master_wide_ITT_v5_2026-10-19.xlsx"
-fixed_lod_path <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript/Explore 3072_Fixed LOD_2024-12-19.csv"
+olink_path <- "file/path"
+clinical_path <- "file/path"
+fixed_lod_path <- "file/path/Explore 3072_Fixed LOD_2024-12-19.csv"
 
 # Figures and tables saved 
-output_dir <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript/QC_results"
+output_dir <- "file/path/QC_results"
 figure_dir <- file.path(output_dir, "Figures")
 table_dir  <- file.path(output_dir, "Tables")
 dir.create(figure_dir, recursive = TRUE, showWarnings = FALSE)
