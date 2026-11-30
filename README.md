@@ -29,7 +29,6 @@ Run the scripts in the following order after configuring the paths and obtaining
 | `04B_Protein_pain_associations.R` | Level 1: cross-sectional baseline protein–pain associations and associations between protein changes and Week 24 pain. |
 | `05_pain_trajectories.R` | Level 2: association between time-weighted mean NRS during Weeks 1–24 and baseline-adjusted Week 24 protein abundance. Despite the current filename, this analysis measures pain burden, not pain trajectory classes. |
 
-**Planned addition:** Level 3, PCA-based analyses of baseline protein profiles and changes in profiles in relation to pain intensity. Add the final script to this table once uploaded.
 
 ## Statistical approach
 
