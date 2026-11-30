@@ -15,7 +15,7 @@ library(writexl)
 library(tibble)
 
 # 1. Paths --------------------------------------------------------------------
-project_dir <- "C:/Users/CNAA0005/OneDrive - Region Hovedstaden/Projects/OLINK CAT/Rscript"
+project_dir <- "file/path"
 analysis_dir <- file.path(project_dir, "Analysis_1")
 input_file <- file.path(analysis_dir, "CAT_Analysis1_75pctLOD_paired.xlsx")
 
