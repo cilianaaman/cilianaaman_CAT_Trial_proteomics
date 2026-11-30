@@ -59,4 +59,4 @@ Package versions and the tested R version should be recorded here or in a genera
 
 ## Outputs
 
-The scripts generate Excel result tables, QC summaries, descriptive clinical summaries, regression estimates, multiple-testing adjustments and diagnostic figures in local analysis directories. Outputs containing patient-level information should not be committed to a public repository.
+The scripts generate Excel result tables, QC summaries, descriptive clinical summaries, regression estimates, multiple-testing adjustments and diagnostic figures in local analysis directories.
